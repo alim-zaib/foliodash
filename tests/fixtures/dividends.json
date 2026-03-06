@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "id": "div-001",
+      "paidOn": "2025-01-31T08:00:00Z",
+      "ticker": "AAPL_US_EQ",
+      "amount": 5.25,
+      "currency": "USD",
+      "withholdingTax": 0.79
+    },
+    {
+      "id": "div-002",
+      "paidOn": "2025-02-28T08:00:00Z",
+      "ticker": "VUSA_EQ",
+      "amount": 12.50,
+      "currency": "GBP",
+      "withholdingTax": 0.00
+    }
+  ],
+  "nextPagePath": null
+}

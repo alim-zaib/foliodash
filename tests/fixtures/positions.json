@@ -1,0 +1,29 @@
+[
+  {
+    "ticker": "AAPL_US_EQ",
+    "name": "Apple Inc",
+    "quantity": 10.5,
+    "averagePrice": 150.00,
+    "currentPrice": 175.50,
+    "ppl": 267.75,
+    "currency": "USD"
+  },
+  {
+    "ticker": "VUSA_EQ",
+    "name": "Vanguard S&P 500 ETF",
+    "quantity": 25.0,
+    "averagePrice": 60.00,
+    "currentPrice": 72.30,
+    "ppl": 307.50,
+    "currency": "GBP"
+  },
+  {
+    "ticker": "MSFT_US_EQ",
+    "name": "Microsoft Corp",
+    "quantity": 5.0,
+    "averagePrice": 300.00,
+    "currentPrice": 380.00,
+    "ppl": 400.00,
+    "currency": "USD"
+  }
+]

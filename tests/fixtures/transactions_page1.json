@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "id": "tx-001",
+      "dateTime": "2025-01-15T10:00:00Z",
+      "type": "DEPOSIT",
+      "amount": 500.00,
+      "currency": "GBP",
+      "reference": "Bank transfer"
+    },
+    {
+      "id": "tx-002",
+      "dateTime": "2025-01-20T14:30:00Z",
+      "type": "DEPOSIT",
+      "amount": 200.00,
+      "currency": "GBP",
+      "reference": "Bank transfer"
+    }
+  ],
+  "nextPagePath": "/api/v0/history/transactions?cursor=page2"
+}

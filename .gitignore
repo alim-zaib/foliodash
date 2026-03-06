@@ -1,0 +1,54 @@
+# Environment and secrets
+.env
+*.json
+!package.json
+!tests/fixtures/*.json
+
+# Database
+data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Exports
+exports/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude / AI assistant
+CLAUDE.md
+SPEC.md
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing/coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# Logs
+logs/
+*.log

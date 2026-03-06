@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "id": "tx-003",
+      "dateTime": "2025-02-01T09:00:00Z",
+      "type": "WITHDRAWAL",
+      "amount": -100.00,
+      "currency": "GBP",
+      "reference": "ATM withdrawal"
+    },
+    {
+      "id": "tx-004",
+      "dateTime": "2025-02-15T12:00:00Z",
+      "type": "FEE",
+      "amount": -1.50,
+      "currency": "GBP",
+      "reference": "Currency conversion fee"
+    }
+  ],
+  "nextPagePath": null
+}
