@@ -107,9 +107,10 @@ def sheets_push(
         console.print("[bold red]SHEET_ID is not configured in .env[/bold red]")
         raise typer.Exit(code=1)
 
-    if not settings.google_service_account_json or not Path(
-        settings.google_service_account_json
-    ).exists():
+    if (
+        not settings.google_service_account_json
+        or not Path(settings.google_service_account_json).exists()
+    ):
         console.print(
             "[bold red]GOOGLE_SERVICE_ACCOUNT_JSON is not configured or file not found[/bold red]"
         )
@@ -172,9 +173,10 @@ def _sheets_push_scoped(
         console.print("[bold red]SHEET_ID is not configured in .env[/bold red]")
         raise typer.Exit(code=1)
 
-    if not settings.google_service_account_json or not Path(
-        settings.google_service_account_json
-    ).exists():
+    if (
+        not settings.google_service_account_json
+        or not Path(settings.google_service_account_json).exists()
+    ):
         console.print(
             "[bold red]GOOGLE_SERVICE_ACCOUNT_JSON is not configured or file not found[/bold red]"
         )

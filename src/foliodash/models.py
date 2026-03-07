@@ -1,6 +1,5 @@
 """SQLModel table definitions for all 6 database tables."""
 
-
 from sqlmodel import Field, SQLModel
 
 

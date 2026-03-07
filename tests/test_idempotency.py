@@ -144,7 +144,7 @@ class TestUpsertIdempotency:
             for i in range(5):
                 tx = CashTransaction(
                     tx_id=f"tx-{i:03d}",
-                    timestamp_utc=f"2025-01-{15+i}T10:00:00Z",
+                    timestamp_utc=f"2025-01-{15 + i}T10:00:00Z",
                     type="DEPOSIT",
                     amount=100.0 * (i + 1),
                     currency="GBP",

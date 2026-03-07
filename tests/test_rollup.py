@@ -1,6 +1,5 @@
 """Monthly rollup computation tests."""
 
-
 from sqlmodel import Session, select
 
 from foliodash.models import (

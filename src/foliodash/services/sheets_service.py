@@ -98,18 +98,20 @@ TEMPLATE_TABS = {
 
 # Yellow-input cell ranges that hold user-entered data (preserved during --force)
 _BUDGET_USER_CELLS = [
-    "B1",          # salary
-    "B14:B18",     # budget amounts before Subscriptions
-    "B20:B23",     # budget amounts after Subscriptions (B19 is =G24 formula)
-    "F14:F23",     # subscription service names
-    "G14:G23",     # subscription costs
-    "B28", "B29",  # pension value + date
-    "B32", "B33",  # student loan balance + date
-    "B37",         # student loan manual override
+    "B1",  # salary
+    "B14:B18",  # budget amounts before Subscriptions
+    "B20:B23",  # budget amounts after Subscriptions (B19 is =G24 formula)
+    "F14:F23",  # subscription service names
+    "G14:G23",  # subscription costs
+    "B28",
+    "B29",  # pension value + date
+    "B32",
+    "B33",  # student loan balance + date
+    "B37",  # student loan manual override
 ]
 _OVERVIEW_USER_CELLS = [
-    "B6",          # cash/savings
-    "B7",          # other assets
+    "B6",  # cash/savings
+    "B7",  # other assets
 ]
 _TAB_USER_CELLS: dict[str, list[str]] = {
     "Budget": _BUDGET_USER_CELLS,
@@ -126,11 +128,7 @@ _TAX_FORMULA = (
     " + MAX(0, B1 - 125140) * 0.45)"
 )
 # Employee NI: 8% on 12,570-50,270, 2% above 50,270
-_NI_FORMULA = (
-    '=IF(B1="", 0,'
-    " MAX(0, MIN(B1, 50270) - 12570) * 0.08"
-    " + MAX(0, B1 - 50270) * 0.02)"
-)
+_NI_FORMULA = '=IF(B1="", 0, MAX(0, MIN(B1, 50270) - 12570) * 0.08 + MAX(0, B1 - 50270) * 0.02)'
 # Student Loan Plan 2: 9% on earnings above 28,470
 _SL_FORMULA = '=IF(B1="", 0, MAX(0, B1 - 28470) * 0.09)'
 
@@ -305,20 +303,22 @@ def _format_header_row(ws: gspread.Worksheet, num_cols: int, num_rows: int) -> N
             ws.format(f"A{row_idx}:{last_col}{row_idx}", alt_format)
 
     # Auto-resize all columns to fit content
-    ws.spreadsheet.batch_update({
-        "requests": [
-            {
-                "autoResizeDimensions": {
-                    "dimensions": {
-                        "sheetId": ws.id,
-                        "dimension": "COLUMNS",
-                        "startIndex": 0,
-                        "endIndex": num_cols,
+    ws.spreadsheet.batch_update(
+        {
+            "requests": [
+                {
+                    "autoResizeDimensions": {
+                        "dimensions": {
+                            "sheetId": ws.id,
+                            "dimension": "COLUMNS",
+                            "startIndex": 0,
+                            "endIndex": num_cols,
+                        }
                     }
                 }
-            }
-        ]
-    })
+            ]
+        }
+    )
 
 
 def _format_budget_tab(ws: gspread.Worksheet) -> None:
@@ -383,20 +383,22 @@ def _format_budget_tab(ws: gspread.Worksheet) -> None:
     ws.format("F24:G24", bold)
 
     # Auto-resize columns A-G
-    ws.spreadsheet.batch_update({
-        "requests": [
-            {
-                "autoResizeDimensions": {
-                    "dimensions": {
-                        "sheetId": ws.id,
-                        "dimension": "COLUMNS",
-                        "startIndex": 0,
-                        "endIndex": 7,
+    ws.spreadsheet.batch_update(
+        {
+            "requests": [
+                {
+                    "autoResizeDimensions": {
+                        "dimensions": {
+                            "sheetId": ws.id,
+                            "dimension": "COLUMNS",
+                            "startIndex": 0,
+                            "endIndex": 7,
+                        }
                     }
                 }
-            }
-        ]
-    })
+            ]
+        }
+    )
 
 
 def _format_overview_tab(ws: gspread.Worksheet) -> None:
@@ -440,20 +442,22 @@ def _format_overview_tab(ws: gspread.Worksheet) -> None:
     ws.format("A18:C18", bold)
 
     # Auto-resize columns
-    ws.spreadsheet.batch_update({
-        "requests": [
-            {
-                "autoResizeDimensions": {
-                    "dimensions": {
-                        "sheetId": ws.id,
-                        "dimension": "COLUMNS",
-                        "startIndex": 0,
-                        "endIndex": 3,
+    ws.spreadsheet.batch_update(
+        {
+            "requests": [
+                {
+                    "autoResizeDimensions": {
+                        "dimensions": {
+                            "sheetId": ws.id,
+                            "dimension": "COLUMNS",
+                            "startIndex": 0,
+                            "endIndex": 3,
+                        }
                     }
                 }
-            }
-        ]
-    })
+            ]
+        }
+    )
 
 
 def _build_t212_dashboard(session: Session) -> tuple[list[list], list[int]]:
@@ -489,14 +493,18 @@ def _build_t212_dashboard(session: Session) -> tuple[list[list], list[int]]:
         )
     ).first()
     if snap:
-        grid.append(pad([
-            snap.total_value or "",
-            snap.investments_value or "",
-            snap.cash_free or "",
-            snap.ppl or "",
-            snap.currency or "",
-            _format_timestamp(snap.fetched_at_utc),
-        ]))
+        grid.append(
+            pad(
+                [
+                    snap.total_value or "",
+                    snap.investments_value or "",
+                    snap.cash_free or "",
+                    snap.ppl or "",
+                    snap.currency or "",
+                    _format_timestamp(snap.fetched_at_utc),
+                ]
+            )
+        )
 
     add_blank()
 
@@ -513,14 +521,18 @@ def _build_t212_dashboard(session: Session) -> tuple[list[list], list[int]]:
             ppl_pct = ""
             if p.average_price and p.current_price and p.average_price != 0:
                 ppl_pct = round((p.current_price - p.average_price) / p.average_price * 100, 2)
-            grid.append(pad([
-                p.ticker or "",
-                p.quantity,
-                p.average_price or "",
-                p.current_price or "",
-                p.market_value or "",
-                ppl_pct,
-            ]))
+            grid.append(
+                pad(
+                    [
+                        p.ticker or "",
+                        p.quantity,
+                        p.average_price or "",
+                        p.current_price or "",
+                        p.market_value or "",
+                        ppl_pct,
+                    ]
+                )
+            )
 
     add_blank()
 
@@ -533,13 +545,17 @@ def _build_t212_dashboard(session: Session) -> tuple[list[list], list[int]]:
     rollups = session.exec(select(MonthlyRollup)).all()
     rollups.sort(key=lambda r: r.month, reverse=True)
     for r in rollups:
-        grid.append(pad([
-            r.month,
-            r.contributions,
-            r.dividends,
-            r.month_end_total_value or "",
-            r.net_contribution,
-        ]))
+        grid.append(
+            pad(
+                [
+                    r.month,
+                    r.contributions,
+                    r.dividends,
+                    r.month_end_total_value or "",
+                    r.net_contribution,
+                ]
+            )
+        )
 
     return grid, header_rows
 
@@ -552,20 +568,22 @@ def _format_t212_dashboard(ws: gspread.Worksheet, header_rows: list[int]) -> Non
         row_num = row_idx + 1  # sheets are 1-indexed
         ws.format(f"A{row_num}:{last_col}{row_num}", _HEADER_FORMAT)
 
-    ws.spreadsheet.batch_update({
-        "requests": [
-            {
-                "autoResizeDimensions": {
-                    "dimensions": {
-                        "sheetId": ws.id,
-                        "dimension": "COLUMNS",
-                        "startIndex": 0,
-                        "endIndex": _DASHBOARD_COLS,
+    ws.spreadsheet.batch_update(
+        {
+            "requests": [
+                {
+                    "autoResizeDimensions": {
+                        "dimensions": {
+                            "sheetId": ws.id,
+                            "dimension": "COLUMNS",
+                            "startIndex": 0,
+                            "endIndex": _DASHBOARD_COLS,
+                        }
                     }
                 }
-            }
-        ]
-    })
+            ]
+        }
+    )
 
 
 def _get_gspread_client(service_account_json_path: str) -> gspread.Client:
@@ -657,19 +675,21 @@ def push_to_sheets(
                 else:
                     ws = _get_or_create_worksheet(spreadsheet, "T212")
                     ws.clear()
-                    ws.spreadsheet.batch_update({
-                        "requests": [
-                            {
-                                "repeatCell": {
-                                    "range": {"sheetId": ws.id},
-                                    "fields": "userEnteredFormat",
-                                }
-                            },
-                            {
-                                "clearBasicFilter": {"sheetId": ws.id},
-                            },
-                        ]
-                    })
+                    ws.spreadsheet.batch_update(
+                        {
+                            "requests": [
+                                {
+                                    "repeatCell": {
+                                        "range": {"sheetId": ws.id},
+                                        "fields": "userEnteredFormat",
+                                    }
+                                },
+                                {
+                                    "clearBasicFilter": {"sheetId": ws.id},
+                                },
+                            ]
+                        }
+                    )
                     ws.update(grid, "A1")
                     _format_t212_dashboard(ws, header_rows)
                     logger.info("Wrote %d rows to T212", len(grid))
@@ -715,19 +735,21 @@ def push_to_sheets(
 
                     ws = _get_or_create_worksheet(spreadsheet, tab_name)
                     ws.clear()
-                    ws.spreadsheet.batch_update({
-                        "requests": [
-                            {
-                                "repeatCell": {
-                                    "range": {"sheetId": ws.id},
-                                    "fields": "userEnteredFormat",
-                                }
-                            },
-                            {
-                                "clearBasicFilter": {"sheetId": ws.id},
-                            },
-                        ]
-                    })
+                    ws.spreadsheet.batch_update(
+                        {
+                            "requests": [
+                                {
+                                    "repeatCell": {
+                                        "range": {"sheetId": ws.id},
+                                        "fields": "userEnteredFormat",
+                                    }
+                                },
+                                {
+                                    "clearBasicFilter": {"sheetId": ws.id},
+                                },
+                            ]
+                        }
+                    )
 
                     display_headers = [_HEADER_DISPLAY.get(c, c) for c in columns]
                     data = [display_headers, *df.fillna("").values.tolist()]

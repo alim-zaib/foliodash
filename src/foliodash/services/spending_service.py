@@ -15,8 +15,18 @@ logger = logging.getLogger(__name__)
 
 # Month name → number mapping
 _MONTHS = {
-    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
-    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+    "jan": 1,
+    "feb": 2,
+    "mar": 3,
+    "apr": 4,
+    "may": 5,
+    "jun": 6,
+    "jul": 7,
+    "aug": 8,
+    "sep": 9,
+    "oct": 10,
+    "nov": 11,
+    "dec": 12,
 }
 
 # Pattern to match date lines like "27th Jan" or "1st Feb"
@@ -184,7 +194,7 @@ def parse_santander_pdf(pdf_path: Path) -> list[dict]:
             continue
 
         tx_amount = amounts[-2]  # second-to-last is the transaction amount
-        balance = amounts[-1]    # last is the running balance
+        balance = amounts[-1]  # last is the running balance
 
         # Determine direction from balance change
         if prev_balance is not None:
@@ -204,13 +214,15 @@ def parse_santander_pdf(pdf_path: Path) -> list[dict]:
 
         tx_id = _deterministic_id(date_str, description, amount, balance)
 
-        transactions.append({
-            "tx_id": tx_id,
-            "date": date_str,
-            "description": description,
-            "amount": round(amount, 2),
-            "balance": balance,
-        })
+        transactions.append(
+            {
+                "tx_id": tx_id,
+                "date": date_str,
+                "description": description,
+                "amount": round(amount, 2),
+                "balance": balance,
+            }
+        )
 
     return transactions
 

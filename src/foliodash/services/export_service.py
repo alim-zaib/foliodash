@@ -28,6 +28,7 @@ def _format_timestamp_uk(utc_str: str) -> str:
     except Exception:
         return utc_str
 
+
 # Map of filename → (model, sort_column, ascending)
 _EXPORTS: list[tuple[str, type, str, bool]] = [
     ("account_summary.csv", AccountSummarySnapshot, "fetched_at_utc", False),
